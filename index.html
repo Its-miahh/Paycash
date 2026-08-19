@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1261ff">
+<title>PayCash</title>
+<style>
+:root{--blue:#1261ff;--ink:#10223d;--muted:#788296;--bg:#f5f8fc;--line:#e7ebf2;--green:#11ad7d;--white:#fff}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(145deg,#fff,#eef4fb);color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}.app{width:min(100%,520px);min-height:100vh;margin:auto;background:#f8fafc;padding-bottom:96px}
+header{height:74px;padding:22px 22px 10px;display:flex;align-items:center;justify-content:space-between;background:#fff}.brand{font-size:27px;font-weight:850;color:var(--blue);letter-spacing:-1px}.logout{border:0;background:#edf3ff;color:var(--blue);padding:9px 12px;border-radius:12px;font-weight:700}
+.screen{padding:16px 22px}.hidden{display:none!important}.title{font-size:29px;font-weight:800;letter-spacing:-.7px;margin:7px 0}.subtitle{color:var(--muted);line-height:1.45;margin:5px 0 18px}
+.card{background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 28px #10223d0c;padding:18px;margin:14px 0}
+input{width:100%;padding:15px;border:1px solid #dfe5ee;border-radius:14px;background:#fff;margin:6px 0;outline:none}input:focus{border-color:#7da4ff;box-shadow:0 0 0 4px #1261ff12}
+.primary,.secondary{width:100%;border-radius:15px;padding:15px;border:0;font-weight:750;margin-top:9px}.primary{background:var(--blue);color:#fff}.secondary{background:#edf3ff;color:var(--blue)}
+.notice{background:#fff8e7;border:1px solid #ffe0a1;border-radius:14px;padding:12px;font-size:13px;color:#745300;line-height:1.4;margin:10px 0}
+.balance-label{color:var(--muted)}.balance{font-size:44px;font-weight:850;letter-spacing:-1.8px;margin:2px 0}.positive{color:var(--green);font-weight:700}
+.paycard{height:235px;border-radius:27px;background:linear-gradient(135deg,#fff 20%,#e8f1ff);box-shadow:0 12px 30px #10223d16;padding:25px;position:relative;overflow:hidden;margin:18px 0}.paycard:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-100px;top:-100px;background:#d8e7ff66}.paybrand{font-size:28px;font-weight:850;color:var(--blue)}.chip{height:38px;width:55px;border-radius:8px;background:linear-gradient(90deg,#1261ff,#4a8bff);margin:27px 0 17px}.masked{letter-spacing:4px}.visa{position:absolute;right:25px;bottom:23px;color:#1261ff;font-size:29px;font-weight:900}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 24px}.action{text-align:center;font-size:13px}.action button{width:60px;height:60px;border-radius:50%;border:0;background:#edf0f4;font-size:25px;color:var(--ink)}.action:first-child button{background:var(--blue);color:#fff}.action span{display:block;margin-top:7px}
+.linkgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.linkbox{background:#fff;border:1px solid var(--line);border-radius:17px;padding:13px;display:flex;align-items:center;gap:10px;min-height:72px}.serviceicon{height:39px;width:39px;border-radius:50%;display:grid;place-items:center;background:#eef2f8;font-weight:850}.linked{font-size:12px;color:var(--green);margin-top:3px}.linkbox button{margin-left:auto;border:0;background:none;color:#8b94a3;font-size:20px}
+.row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row .grow{flex:1}.chev{color:#8993a2;font-size:22px}.icon{height:42px;width:42px;border-radius:13px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.steps{display:flex;align-items:center;margin:22px 0}.step{height:34px;width:34px;border-radius:50%;display:grid;place-items:center;border:2px solid #cfd5df;color:#8b94a2}.step.done{border-color:#18bd8c;color:#18bd8c}.step.active{border-color:var(--blue);background:var(--blue);color:#fff}.line{height:2px;flex:1;background:#d9dee7}.line.done{background:#18bd8c}
+.amount{font-size:64px;font-weight:750;text-align:center;margin:18px 0 12px}.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keypad button{height:60px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:24px}
+.ref{margin-top:22px}.ref h3{margin:0 0 8px;font-size:16px}.ref img{display:block;width:100%;border-radius:17px;border:1px solid var(--line);box-shadow:0 6px 20px #10223d0d}.caption{font-size:12px;color:var(--muted);margin-top:7px}
+.nav{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(480px,calc(100% - 28px));height:72px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 35px #10223d18;border-radius:32px;display:grid;grid-template-columns:repeat(4,1fr);padding:7px;z-index:50}.nav button{border:0;background:none;color:#7d8490;border-radius:24px}.nav button.active{color:var(--blue);background:#eef4ff;font-weight:750}.nav b{display:block;font-size:20px}.nav span{font-size:11px}
+.modal{position:fixed;inset:0;background:#07172e70;z-index:100;display:grid;place-items:center;padding:20px}.modalbox{width:min(460px,100%);background:#fff;border-radius:24px;padding:22px;max-height:90vh;overflow:auto}.modalbox h2{margin-top:0}
+@media(max-width:430px){.screen{padding-left:17px;padding-right:17px}.linkgrid{grid-template-columns:1fr}.balance{font-size:39px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">PayCash</div>
+  <button id="logoutBtn" class="logout hidden" onclick="logout()">Log out</button>
+</header>
+
+<!-- SIGN UP / LOGIN -->
+<section id="auth" class="screen">
+  <div class="title" id="authTitle">Create your PayCash account</div>
+  <div class="subtitle" id="authSubtitle">Send and receive money, request a card, and connect supported services.</div>
+  <div class="card">
+    <div id="signupOnly">
+      <input id="fullName" placeholder="Legal full name">
+      <input id="dob" type="date" aria-label="Date of birth">
+    </div>
+    <input id="email" type="email" placeholder="Email address">
+    <input id="password" type="password" placeholder="Password">
+    <label style="display:flex;gap:9px;color:#6f7888;font-size:13px;margin:12px 0;line-height:1.35">
+      <input id="adult" type="checkbox" style="width:auto;margin-top:2px">
+      <span>I confirm I am 18 or older.</span>
+    </label>
+    <div class="notice">Prototype notice: this demo stores account data only in this browser. Real financial accounts, identity verification, card issuing, and real money transfers need a secure backend and regulated payment/card providers.</div>
+    <div id="authError" style="color:#c92828;font-size:13px;min-height:18px"></div>
+    <button class="primary" id="authButton" onclick="submitAuth()">Create account</button>
+    <button class="secondary" onclick="toggleAuth()">I already have an account</button>
+  </div>
+</section>
+
+<!-- WALLET -->
+<section id="wallet" class="screen hidden">
+  <div class="title">Wallet</div>
+  <div class="balance-label">Available balance</div>
+  <div class="balance" id="balance">$4,218.55</div>
+  <div class="positive">+$38.20 this week</div>
+
+  <div class="paycard">
+    <div class="paybrand">PayCash</div>
+    <div class="chip"></div>
+    <div class="masked">•••• &nbsp;4821</div>
+    <div style="margin-top:8px">PAYCASH USER</div>
+    <div class="visa">VISA</div>
+  </div>
+
+  <div class="actions">
+    <div class="action"><button onclick="showPage('send')">↗</button><span>Send</span></div>
+    <div class="action"><button onclick="showPage('receive')">↙</button><span>Request</span></div>
+    <div class="action"><button onclick="showPage('add')">＋</button><span>Add</span></div>
+    <div class="action"><button onclick="showPage('links')">▥</button><span>Move</span></div>
+  </div>
+
+  <div class="title" style="font-size:20px">Linked apps & services</div>
+  <div class="linkgrid" id="services"></div>
+
+  <div class="ref">
+    <h3>Wallet feature reference</h3>
+    <img src="assets/wallet_reference.png" alt="User-provided wallet screen reference">
+    <div class="caption">This section uses the wallet screenshot you provided as the visual reference for the PayCash wallet layout.</div>
+  </div>
+</section>
+
+<!-- SEND -->
+<section id="send" class="screen hidden">
+  <div class="title">Send Money</div>
+  <div class="subtitle">Enter a recipient and amount.</div>
+  <div class="card">
+    <div class="row"><div class="left"><div class="icon">ME</div><div class="grow"><b id="demoRecipientName">PayCash user</b><div style="color:var(--muted);font-size:13px">@demo</div></div><span class="chev">›</span></div></div>
+    <input id="recipient" placeholder="@username, email, or phone">
+    <div class="amount" id="amount">$0.00</div>
+    <input id="note" placeholder="Add a note (optional)">
+    <div class="keypad">
+      <button onclick="key('1')">1</button><button onclick="key('2')">2</button><button onclick="key('3')">3</button>
+      <button onclick="key('4')">4</button><button onclick="key('5')">5</button><button onclick="key('6')">6</button>
+      <button onclick="key('7')">7</button><button onclick="key('8')">8</button><button onclick="key('9')">9</button>
+      <button onclick="key('.')">.</button><button onclick="key('0')">0</button><button onclick="backspace()">⌫</button>
+    </div>
+    <div class="row" style="margin-top:14px"><b>From: PayCash balance</b><span id="sendBalance">$4,218.55 ›</span></div>
+    <button class="primary" onclick="sendMoney()">Send instantly</button>
+    <div style="text-align:center;color:var(--green);margin-top:10px">No demo fee</div>
+  </div>
+  <div class="ref">
+    <h3>Send Money feature reference</h3>
+    <img src="assets/send_money_reference.png" alt="User-provided send money screen reference">
+    <div class="caption">This is the second screenshot you supplied, used as the reference for the PayCash send flow.</div>
+  </div>
+</section>
+
+<!-- RECEIVE -->
+<section id="receive" class="screen hidden">
+  <div class="title">Receive Money</div>
+  <div class="subtitle">Create a request for someone to pay you.</div>
+  <div class="card">
+    <input id="requestFrom" placeholder="@username, email, or phone">
+    <input id="requestAmount" type="number" min="0" step=".01" placeholder="$0.00">
+    <input id="requestNote" placeholder="What is this for?">
+    <button class="primary" onclick="requestMoney()">Create request</button>
+  </div>
+</section>
+
+<!-- ADD MONEY -->
+<section id="add" class="screen hidden">
+  <div class="title">Add Money</div>
+  <div class="subtitle">Use a linked funding source in this demo.</div>
+  <div class="card">
+    <input id="addAmount" type="number" min="0" step=".01" placeholder="$0.00">
+    <select id="funding" style="width:100%;padding:15px;border:1px solid var(--line);border-radius:14px;margin:6px 0;background:#fff">
+      <option>PayPal</option><option>Cash App</option><option>Venmo</option><option>Bank account</option><option>Debit card</option>
+    </select>
+    <button class="primary" onclick="addMoney()">Add to demo balance</button>
+  </div>
+</section>
+
+<!-- LINKS -->
+<section id="links" class="screen hidden">
+  <div class="title">Linked Services</div>
+  <div class="subtitle">Connect services in the prototype. A real integration would use each provider's official authorization flow.</div>
+  <div class="card" id="allServices"></div>
+</section>
+
+<!-- CARD -->
+<section id="cardPage" class="screen hidden">
+  <div class="title">Get Your PayCash Card</div>
+  <div class="subtitle">Step 2 of 4 · Your details</div>
+  <div class="card">
+    <div class="steps"><div class="step done">✓</div><div class="line done"></div><div class="step active">2</div><div class="line"></div><div class="step">3</div><div class="line"></div><div class="step">4</div></div>
+    <div class="row"><div class="left"><div class="icon">♙</div><div>Legal full name</div></div><span class="chev">›</span></div>
+    <div class="row"><div class="left"><div class="icon">▦</div><div>Date of birth</div></div><span class="chev">›</span></div>
+    <input id="address" placeholder="Street address">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><input id="city" placeholder="City"><input id="statezip" placeholder="State / ZIP"></div>
+    <input id="ssn" placeholder="SSN (demo placeholder)" inputmode="numeric">
+    <input id="pin" placeholder="Card PIN (4 digits)" inputmode="numeric" maxlength="4">
+    <button class="primary" onclick="reviewCard()">Continue to review</button>
+  </div>
+  <div class="ref">
+    <h3>Card setup feature reference</h3>
+    <img src="assets/card_setup_reference.png" alt="User-provided card setup screen reference">
+    <div class="caption">This uses the first screenshot you supplied as the reference for the PayCash card onboarding flow.</div>
+  </div>
+</section>
+
+<nav id="nav" class="nav hidden">
+  <button id="navWallet" class="active" onclick="showPage('wallet')"><b>▣</b><span>Wallet</span></button>
+  <button id="navSend" onclick="showPage('send')"><b>↗</b><span>Send</span></button>
+  <button id="navActivity" onclick="showPage('activity')"><b>◷</b><span>Activity</span></button>
+  <button id="navAccount" onclick="showPage('account')"><b>●</b><span>Account</span></button>
+</nav>
+
+<section id="activity" class="screen hidden">
+  <div class="title">Activity</div>
+  <div class="card" id="activityList"></div>
+</section>
+
+<section id="account" class="screen hidden">
+  <div class="title">Account</div>
+  <div class="card">
+    <div class="row"><div class="left"><div class="icon">♙</div><div class="grow"><b id="accountName">PayCash user</b><div id="accountEmail" style="color:var(--muted);font-size:13px"></div></div></div></div>
+    <div class="row" onclick="showPage('cardPage')"><div class="left"><div class="icon">▣</div><div>Get a PayCash card</div></div><span class="chev">›</span></div>
+    <div class="row" onclick="showPage('links')"><div class="left"><div class="icon">↗</div><div>Linked services</div></div><span class="chev">›</span></div>
+    <button class="secondary" onclick="logout()">Log out</button>
+  </div>
+</section>
+</div>
+
+<div id="modal" class="modal hidden"><div class="modalbox"><h2 id="modalTitle"></h2><div id="modalBody"></div><button class="primary" onclick="closeModal()">Done</button></div></div>
+
+<script>
+const services=[
+  ["Apple Pay",""],["Google Pay","G"],["PayPal","P"],["Cash App","$"],["Zelle","Z"],["Venmo","V"],["Debit card","▣"],["Bank account","⌂"]
+];
+let loginMode=false, amountText="", balance=4218.55, activities=[];
+
+function $(id){return document.getElementById(id)}
+function money(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function save(){localStorage.setItem("paycash_demo",JSON.stringify({balance,activities,user:localStorage.getItem("paycash_user")}))}
+function load(){
+  try{let d=JSON.parse(localStorage.getItem("paycash_demo")||"{}");if(typeof d.balance==="number")balance=d.balance;activities=d.activities||[]}catch(e){}
+}
+function loggedIn(){return !!localStorage.getItem("paycash_user")}
+function toggleAuth(){
+  loginMode=!loginMode;
+  $("signupOnly").classList.toggle("hidden",loginMode);
+  $("authTitle").textContent=loginMode?"Log in to PayCash":"Create your PayCash account";
+  $("authSubtitle").textContent=loginMode?"Access your saved demo account.":"Send and receive money, request a card, and connect supported services.";
+  $("authButton").textContent=loginMode?"Log in":"Create account";
+  $("authError").textContent="";
+}
+function validAge(){
+  if(!$("dob").value)return false;
+  const dob=new Date($("dob").value+"T00:00:00"), now=new Date();
+  let age=now.getFullYear()-dob.getFullYear();
+  const m=now.getMonth()-dob.getMonth();
+  if(m<0||(m===0&&now.getDate()<dob.getDate()))age--;
+  return age>=18;
+}
+function submitAuth(){
+  const email=$("email").value.trim().toLowerCase(), pass=$("password").value;
+  if(!email||!pass){$("authError").textContent="Enter your email and password.";return}
+  if(!loginMode){
+    if(!$("fullName").value.trim()||!validAge()||!$("adult").checked){$("authError").textContent="You must provide your details and confirm that you are 18 or older.";return}
+    const user={name:$("fullName").value.trim(),email,dob:$("dob").value};
+    localStorage.setItem("paycash_user",JSON.stringify(user));
+  }else{
+    const user=JSON.parse(localStorage.getItem("paycash_user")||"null");
+    if(!user||user.email!==email){$("authError").textContent="No saved demo account matches that email.";return}
+  }
+  load(); enterApp();
+}
+function signup(){submitAuth()}
+function enterApp(){
+  $("auth").classList.add("hidden");$("logoutBtn").classList.remove("hidden");$("nav").classList.remove("hidden");
+  const u=JSON.parse(localStorage.getItem("paycash_user")||"{}");$("accountName").textContent=u.name||"PayCash user";$("accountEmail").textContent=u.email||"";
+  renderServices();renderBalance();renderActivity();showPage("wallet");
+}
+function logout(){localStorage.removeItem("paycash_user");$("logoutBtn").classList.add("hidden");$("nav").classList.add("hidden");document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));$("auth").classList.remove("hidden");loginMode=true;toggleAuth()}
+function showPage(id){
+  if(!loggedIn())return;
+  document.querySelectorAll(".screen").forEach(s=>s.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  ["navWallet","navSend","navActivity","navAccount"].forEach(x=>$(x).classList.remove("active"));
+  if(id==="wallet")$("navWallet").classList.add("active");
+  if(id==="send")$("navSend").classList.add("active");
+  if(id==="activity")$("navActivity").classList.add("active");
+  if(id==="account"||id==="links"||id==="cardPage")$("navAccount").classList.add("active");
+}
+function renderBalance(){$("balance").textContent=money(balance);$("sendBalance").textContent=money(balance)+" ›"}
+function renderServices(){
+  const make=(arr)=>arr.map(s=>`<div class="linkbox"><div class="serviceicon">${s[1]}</div><div style="flex:1"><b>${s[0]}</b><div class="linked">Linked</div></div><button onclick="unlink('${s[0]}')">›</button></div>`).join("");
+  $("services").innerHTML=make(services.slice(0,6));
+  $("allServices").innerHTML=services.map(s=>`<div class="row"><div class="left"><div class="icon">${s[1]}</div><div><b>${s[0]}</b><div style="color:var(--green);font-size:12px">Linked</div></div></div><button class="secondary" style="width:auto;margin:0;padding:8px 12px" onclick="link('${s[0]}')">Manage</button></div>`).join("");
+}
+function link(name){openModal("Link "+name,`<p>This prototype can show the connection flow. A production version would redirect to ${name}'s official authorization/login screen and return only an approved connection token.</p>`)}
+function unlink(name){openModal("Manage "+name,`<p>${name} is shown as linked in this demo. No real account credentials are collected or transmitted by this prototype.</p>`)}
+function key(k){if(k==="."&&amountText.includes("."))return;if(amountText.includes(".")&&amountText.split(".")[1].length>=2)return;amountText+=(amountText===""&&k==="."?"0.":k);updateAmount()}
+function backspace(){amountText=amountText.slice(0,-1);updateAmount()}
+function updateAmount(){$("amount").textContent=money(amountText||0)}
+function sendMoney(){
+  const n=parseFloat(amountText||"0"), to=$("recipient").value.trim();
+  if(!to||n<=0){openModal("Missing details","Enter a recipient and an amount.");return}
+  if(n>balance){openModal("Not enough demo balance","The amount is greater than your current demo balance.");return}
+  balance-=n;activities.unshift({type:"Sent",to,amount:-n,date:new Date().toLocaleString()});save();renderBalance();renderActivity();amountText="";updateAmount();openModal("Money sent",`Demo transfer of ${money(n)} to ${to} was recorded locally. No real money moved.`)
+}
+function requestMoney(){
+  const n=parseFloat($("requestAmount").value||"0"),to=$("requestFrom").value.trim();
+  if(!to||n<=0){openModal("Missing details","Enter who you're requesting from and an amount.");return}
+  activities.unshift({type:"Request",to,amount:n,date:new Date().toLocaleString()});save();renderActivity();openModal("Request created",`Your demo request for ${money(n)} from ${to} is now in Activity.`)
+}
+function addMoney(){
+  const n=parseFloat($("addAmount").value||"0");if(n<=0){openModal("Enter an amount","Choose an amount to add.");return}
+  balance+=n;activities.unshift({type:"Added",to:$("funding").value,amount:n,date:new Date().toLocaleString()});save();renderBalance();renderActivity();$("addAmount").value="";openModal("Demo balance updated",`${money(n)} was added to your demo balance.`)
+}
+function renderActivity(){
+  $("activityList").innerHTML=activities.length?activities.slice(0,20).map(a=>`<div class="row"><div class="left"><div class="icon">${a.type==="Sent"?"↗":a.type==="Request"?"↙":"＋"}</div><div><b>${a.type} ${a.to?"· "+a.to:""}</b><div style="color:var(--muted);font-size:12px">${a.date}</div></div></div><b style="color:${a.amount<0?"#d23b3b":"#11ad7d"}">${a.amount<0?"-":"+"}${money(Math.abs(a.amount))}</b></div>`).join(""):"<p style='color:var(--muted)'>No activity yet.</p>";
+}
+function reviewCard(){
+  if(!$("address").value.trim()||!$("city").value.trim()||!$("statezip").value.trim()){openModal("Complete your address","Enter your street, city, and state/ZIP to continue.");return}
+  openModal("Review your card application","Your address and card details are ready for the next review step. This prototype does not submit identity data or order a real card.")
+}
+function openModal(title,body){$("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modal").classList.remove("hidden")}
+function closeModal(){$("modal").classList.add("hidden")}
+window.addEventListener("load",()=>{load();if(loggedIn())enterApp();else{$("auth").classList.remove("hidden");$("logoutBtn").classList.add("hidden")}})
+</script>
+</body>
+</html>
